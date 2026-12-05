@@ -1,0 +1,86 @@
+---
+title: Info
+---
+{% css %}
+.officer {
+  display: flex;
+  align-items: center;
+
+  img {
+    flex-shrink: 0;
+    align-self: flex-start;
+    width: 240px;
+    height: 240px;
+    object-fit: cover;
+  }
+
+  .slide-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  h3 { font-size: 24px; }
+
+  @media (max-width: 480px) {
+    display: block;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+    }
+  }
+}
+{% endcss %}
+
+{% cover "all.webp", "A large group of club members walking across the gym floor" %}
+
+<h2>Everyone Is Welcome</h2>
+<p>Our club is open to <b>all genders</b> and <b>all skill levels</b>.
+   gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics</p>
+
+<h2 id="officers">Meet the Officers</h2>
+{% from "slideshow.html" import slideshow %}
+{% call(officer) slideshow("Officers", officers) %}
+  <div class="officer">
+    {% image officer.photo, "Photo of " + officer.name %}
+    <div class="slide-text">
+      <h3>{{ officer.name }}</h3>
+      <p class="meta">{{ officer.role }} &middot; {{ officer.pronouns }}</p>
+      <p>{{ officer.bio }}</p>
+    </div>
+  </div>
+{% endcall %}
+
+<h2 id="try">Try It Out</h2>
+<p>Interested? <a href="contact.html">Contact us</a> and we will have an officer guide you
+   through your first visit.</p>
+
+{% cover "twist.webp", "" %}
+
+<h2 id="practice">Practice Location &amp; Schedule</h2>
+<p><b>Location:</b> {{ practice.location }}</p>
+<table>
+  <thead><tr><th>Day</th><th>Time</th></tr></thead>
+  <tbody>
+    {%- for session in practice.schedule %}
+    <tr><td>{{ session.day }}</td><td>{{ session.time }}</td></tr>
+    {%- endfor %}
+  </tbody>
+</table>
+<p><b>Need a ride?</b> Carpool is available. <a href="contact.html">Contact us</a>.</p>
+
+<h2 id="safety">Gym Safety Rules</h2>
+<ol>
+  <li>gymnastics gymnastics gymnastics</li>
+  <li>gymnastics gymnastics gymnastics</li>
+  <li>gymnastics gymnastics gymnastics</li>
+  <li>gymnastics gymnastics gymnastics</li>
+</ol>
+{% photo "fall.webp", "A gymnast lying on a thick landing mat under the balance beam after coming off" %}
+
+<h2 id="photos">Photo &amp; Social Media Policy</h2>
+<p>We take photos and short videos at practices, meets, and events, and share some of them on our Instagram, on this website, and in recruitment materials.</p>
+<p><b>Opting out:</b> if you do not want to appear in photos or social media posts,
+   tell any officer or <a href="contact.html">contact us</a>.</p>

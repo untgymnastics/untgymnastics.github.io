@@ -1,0 +1,17 @@
+{
+  "name": "unt-gymnastics-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "image-size": "^2.3.0",
+    "js-yaml": "^5.5.0"
+  }
+}

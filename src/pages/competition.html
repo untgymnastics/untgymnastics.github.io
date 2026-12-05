@@ -1,0 +1,58 @@
+---
+title: Competition
+---
+{% css %}
+.notice {
+  padding: 6px 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  margin-bottom: -1px;
+}
+
+th, td {
+  @media (max-width: 500px) {
+    padding: 10px 6px;
+    font-size: 10px;
+  }
+}
+
+table {
+  margin-top: 0;
+}
+
+{% endcss %}
+
+{% cover "comp.webp", "Four gymnasts in green and black leotards posing together" %}
+
+<p><b>All members who want to compete need a
+   <a href="memberships.html#competitive">competitive membership</a>.</b></p>
+
+<h2>Our Conference</h2>
+<p>We compete in the Texas Gymnastics Conference (TGC)</p>
+
+<h2>Supported Levels</h2>
+<ul>
+  <li>etc</li>
+  <li>etc</li>
+  <li>etc</li>
+</ul>
+
+<h2>Help With Routines</h2>
+<p>For support in building routines, etc etc etc
+
+<h2>Competition Schedule</h2>
+<p class="notice"><b>Note:</b> all competing members must fill out which competitions
+   they plan to attend.</p>
+<table>
+  <tbody>
+    {%- for competition in competitions %}
+    <tr>
+      <td>{{ competition.date }}</td>
+      <td>{{ competition.name }}</td>
+      <td>{{ competition.location }}</td>
+      <td><a href="{{ competition.form_url }}">Sign Up</a></td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>

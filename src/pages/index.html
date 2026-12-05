@@ -1,0 +1,115 @@
+---
+title: Home
+---
+{% css %}
+.welcome {
+  margin-bottom: 14px;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 8px;
+    border-bottom: 0;
+    font-size: 28px;
+
+    @media (max-width: 480px) { font-size: 24px; }
+  }
+
+  p {
+    max-width: 580px;
+    margin: 0 auto;
+    font-size: 15px;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+}
+
+.upcoming {
+  margin-bottom: 18px;
+
+  .slideshow { margin-bottom: 0; }
+  .slide-text, .see-more { text-align: center; }
+}
+
+.buttons a, .see-more {
+  font-weight: bold;
+  -webkit-text-stroke: 0;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
+
+.buttons a {
+  flex: 0 1 240px;
+  padding: 14px 12px;
+  background: var(--main);
+  border: 2px solid var(--main);
+  font-size: 17px;
+
+  &, &:visited { color: #fff; }
+
+  &:hover {
+    background: var(--link);
+    border-color: var(--link);
+  }
+
+  @media (max-width: 480px) { flex-basis: 100%; }
+}
+
+.see-more {
+  display: block;
+  margin-top: -1px;
+  padding: 11px 14px;
+}
+
+.buttons .light, .see-more {
+  background: var(--panel);
+  border: 1px solid var(--border);
+
+  &, &:visited { color: var(--link); }
+
+  &:hover {
+    background: var(--border);
+    border-color: var(--border);
+  }
+}
+{% endcss %}
+
+{% cover "cover.webp", "Club members smiling up from a blue foam pit" %}
+
+<section class="welcome">
+  <h2>Welcome</h2>
+  <p>gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics</p>
+  <p class="buttons">
+    <a href="memberships.html">See memberships &raquo;</a>
+    <a href="info.html" class="light">Learn more &raquo;</a>
+  </p>
+</section>
+
+<h2>Upcoming Events</h2>
+<div class="upcoming">
+{% if events.upcoming.length %}
+{% from "slideshow.html" import slideshow %}
+{% call(event) slideshow("Upcoming events", events.upcoming) %}
+  <div class="slide-text">
+    <h3><a href="events.html#{{ event.id }}">{{ event.name }}</a></h3>
+    <p class="meta">{{ event.date }}</p>
+    <p>{{ event.description }}</p>
+  </div>
+{% endcall %}
+{% else %}
+<p>Nothing scheduled right now, check back soon.</p>
+{% endif %}
+<a class="see-more" href="events.html">See more &raquo;</a>
+</div>
+
+{% cover "condition.webp", "Club members smiling in a wall sit exercise" %}
+
+<h2>Talent &amp; Brand Partnerships</h2>
+<p>gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics</p>
+<p>&raquo; <a href="contact.html">Contact us about partnerships</a></p>

@@ -1,0 +1,29 @@
+- name: Baylor (WAG Only)
+  date: Jan 30th
+  location: Waco TX
+  form_url: ""
+
+- name: Texas Tech
+  date: Feb 6-7th
+  location: Lubbock TX
+  form_url: ""
+
+- name: Texas State
+  date: Feb 20th
+  location: Seguin TX
+  form_url: ""
+
+- name: UT
+  date: Feb 27th
+  location: Austin TX
+  form_url: ""
+
+- name: Texas A&M
+  date: Mar 6th
+  location: College Station TX
+  form_url: ""
+
+- name: UNT
+  date: Mar 27th
+  location: Rhome TX
+  form_url: ""

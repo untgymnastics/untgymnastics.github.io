@@ -1,0 +1,27 @@
+---
+title: Events
+---
+{% css %}
+/* Past events are grayed out */
+.past, .past h3 { color: var(--muted); }
+{% endcss %}
+
+<h2>Upcoming Events</h2>
+{%- for event in events.upcoming %}
+<article id="{{ event.id }}">
+  <h3>{{ event.name }}</h3>
+  <p class="meta">{{ event.date }}</p>
+  <p>{{ event.description }}</p>
+</article>
+{%- else %}
+<p>Nothing scheduled right now, check back soon.</p>
+{%- endfor %}
+
+<h2>Past Events</h2>
+{%- for event in events.past %}
+<article class="past" id="{{ event.id }}">
+  <h3>{{ event.name }}</h3>
+  <p class="meta">{{ event.date }}</p>
+  <p>{{ event.description }}</p>
+</article>
+{%- endfor %}

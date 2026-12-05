@@ -1,0 +1,59 @@
+{# A slideshow of anything. Give it a name for screen readers and a list.
+   What goes between the call tags is the content of one slide:
+
+   {% from "slideshow.html" import slideshow %}
+   {% call(item) slideshow("Officers", officers) %}
+     <h3>{{ item.name }}</h3>
+   {% endcall %}
+
+   The slides sit side by side in a row that scrolls sideways, so swiping works on phones.
+   The script at the bottom runs the arrows and the "1/6" counter. Without JavaScript
+   those stay hidden, and swiping still works. #}
+{% macro slideshow(label, items) %}
+<div class="slideshow">
+  <div class="controls" hidden>
+    <button type="button" data-step="-1" aria-label="Previous slide">&lsaquo;</button>
+    <span class="counter" role="status">1/{{ items.length }}</span>
+    <button type="button" data-step="1" aria-label="Next slide">&rsaquo;</button>
+  </div>
+  <div class="slides" tabindex="0" role="group" aria-label="{{ label }}">
+    {%- for item in items %}
+    <div class="slide">
+      {{ caller(item) }}
+    </div>
+    {%- endfor %}
+  </div>
+</div>
+
+<script>
+{
+  const slideshow = document.currentScript.previousElementSibling;
+  const controls = slideshow.querySelector(".controls");
+  const counter = slideshow.querySelector(".counter");
+  const row = slideshow.querySelector(".slides");
+  const slides = [...row.children];
+  let current = 0;
+
+  const mark = (index) => {
+    current = index;
+    counter.textContent = `${index + 1}/${slides.length}`;
+  };
+
+  for (const button of controls.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      const next = current + Number(button.dataset.step);
+      mark((next + slides.length) % slides.length);
+      row.scrollTo({ left: current * row.clientWidth });
+    });
+  }
+
+  let settled;
+  row.addEventListener("scroll", () => {
+    clearTimeout(settled);
+    settled = setTimeout(() => mark(Math.round(row.scrollLeft / row.clientWidth)), 150);
+  });
+
+  controls.hidden = slides.length < 2;
+}
+</script>
+{% endmacro %}

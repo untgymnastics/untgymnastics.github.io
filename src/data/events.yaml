@@ -1,0 +1,26 @@
+# Shown on the Events page; upcoming events are also in the home page slideshow.
+# After an event happens, move its entry from "upcoming" to "past".
+# If a section has no events, write [] after its name, e.g.  upcoming: []
+
+upcoming:
+  - id: event-one
+    name: Gymnastics
+    date: January 23, 2027
+    description: >
+      gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics
+  - id: event-two
+    name: Gymnastics
+    date: January 30, 2027
+    description: >
+      gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics
+  - id: event-three
+    name: Gymnastics
+    date: February 10, 2027
+    description: >
+      gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics
+past:
+  - id: fall-showcase-2026
+    name: gymnastics
+    date: November 14, 2026
+    description: >
+      gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics gymnastics
