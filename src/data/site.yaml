@@ -1,8 +1,5 @@
-# Facts used in more than one place. In pages, write e.g. {{ site.email.club }}
+name: UNT Gymnastics
 
-name: UNT Gymnastics   # browser tab, green bar at the top, and footer
-
-# Menu, in order. "file" is the page's name in src/pages
 nav:
   - { label: Home,        file: index.html }
   - { label: Info,        file: info.html }
@@ -21,7 +18,6 @@ instagram:
 
 groupme_url: https://groupme.com/join_group/116167391/7csjXavW
 
-# Dollars per semester. Installment amounts are calculated from these.
 dues:
   recreational: 100
   competitive: 175

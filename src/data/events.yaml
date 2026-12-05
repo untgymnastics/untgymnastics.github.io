@@ -1,6 +1,4 @@
-# Shown on the Events page; upcoming events are also in the home page slideshow.
-# After an event happens, move its entry from "upcoming" to "past".
-# If a section has no events, write [] after its name, e.g.  upcoming: []
+# if a section has no events, write [] after its name (eg `upcoming: []`)
 
 upcoming:
   - id: event-one
